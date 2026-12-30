@@ -2,11 +2,11 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-DZtck2WG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BurF3NTr.css">
+    <script type="module" crossorigin src="./assets/index-DRUrqQW2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CRVFIqLF.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -17,6 +17,16 @@
       </div>
       <canvas id="minimap" hidden></canvas>
       <div id="speed"><span id="speed-value">0</span> km/h</div>
+    </div>
+    <div id="touch" hidden>
+      <div class="pad" data-touch="steer" role="img" aria-label="Sterzo: trascina a sinistra o a destra"><span class="arrow">◀</span><span class="knob"></span><span class="arrow">▶</span></div>
+      <button type="button" class="pedal go" data-touch="throttle">Gas</button>
+      <button type="button" class="pedal stop" data-touch="brake">Freno</button>
+      <button type="button" class="round" data-touch="handbrake" aria-label="Freno a mano">P</button>
+      <div class="corner">
+        <button type="button" data-touch="reset" aria-label="Rimetti in strada">↺</button>
+        <button type="button" data-touch="menu" aria-label="Menu">☰</button>
+      </div>
     </div>
     <div id="debug"></div>
     <div id="credits"></div>
@@ -31,6 +41,8 @@
         </fieldset>
         <button type="button" data-menu="restart">Torna al punto di partenza</button>
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
+        <p>Per derapare: in curva, un colpo di freno a mano tenendo il gas. Sterzare di più allarga l’angolo; controsterza o lascia il gas per uscirne.</p>
+        <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu.</p>
         <table>
           <caption>Comandi</caption>
           <thead><tr><th></th><th>Tastiera</th><th>Gamepad</th></tr></thead>

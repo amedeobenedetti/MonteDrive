@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>MonteDrive</title>
+    <script type="module" crossorigin src="./assets/index-DZtck2WG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BurF3NTr.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud" hidden>
+      <div id="where">
+        <div id="street" aria-live="polite"></div>
+        <div id="place"></div>
+      </div>
+      <canvas id="minimap" hidden></canvas>
+      <div id="speed"><span id="speed-value">0</span> km/h</div>
+    </div>
+    <div id="debug"></div>
+    <div id="credits"></div>
+    <div id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <div class="panel">
+        <h1 id="menu-title">MonteDrive</h1>
+        <button type="button" data-menu="play">Gioca</button>
+        <fieldset>
+          <legend>Auto</legend>
+          <div class="cars" data-menu="cars"></div>
+          <p class="character" data-menu="character" aria-live="polite"></p>
+        </fieldset>
+        <button type="button" data-menu="restart">Torna al punto di partenza</button>
+        <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
+        <table>
+          <caption>Comandi</caption>
+          <thead><tr><th></th><th>Tastiera</th><th>Gamepad</th></tr></thead>
+          <tbody>
+            <tr><th>Accelera</th><td>W o ↑</td><td>RT</td></tr>
+            <tr><th>Frena, retromarcia</th><td>S o ↓</td><td>LT</td></tr>
+            <tr><th>Sterza</th><td>A e D, o ← →</td><td>Levetta sinistra</td></tr>
+            <tr><th>Freno a mano</th><td>Spazio</td><td>A</td></tr>
+            <tr><th>Rimetti in strada</th><td>R</td><td>Y</td></tr>
+            <tr><th>Menu</th><td>Esc o P</td><td>Start</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="message">Caricamento…</div>
+  </body>
+</html>

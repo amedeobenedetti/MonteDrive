@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-BQfX6yBS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CRVFIqLF.css">
+    <script type="module" crossorigin src="./assets/index-DDlmr3do.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bq0rgItM.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -15,6 +15,7 @@
         <div id="street" aria-live="polite"></div>
         <div id="place"></div>
       </div>
+      <div id="notice" role="status"></div>
       <canvas id="minimap" hidden></canvas>
       <div id="speed"><span id="speed-value">0</span> km/h</div>
     </div>
@@ -38,6 +39,23 @@
           <legend>Auto</legend>
           <div class="cars" data-menu="cars"></div>
           <p class="character" data-menu="character" aria-live="polite"></p>
+        </fieldset>
+        <fieldset id="lobby" hidden>
+          <legend>Gioca con gli amici</legend>
+          <label>Il tuo nome <input type="text" data-lobby="name" autocomplete="off" spellcheck="false" /></label>
+          <div data-lobby="outside">
+            <button type="button" data-lobby="create">Crea una lobby</button>
+            <form data-lobby="join">
+              <input type="text" aria-label="Codice della lobby" placeholder="Codice" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+              <button type="submit">Entra</button>
+            </form>
+          </div>
+          <div data-lobby="inside" hidden>
+            <p>Codice della lobby <strong data-lobby="code"></strong></p>
+            <ul data-lobby="players"></ul>
+            <button type="button" data-lobby="leave">Esci dalla lobby</button>
+          </div>
+          <p class="status" data-lobby="status" role="status"></p>
         </fieldset>
         <button type="button" data-menu="restart">Torna al punto di partenza</button>
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>

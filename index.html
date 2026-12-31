@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-DDlmr3do.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bq0rgItM.css">
+    <script type="module" crossorigin src="./assets/index-BXXzFH6-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGS_TTt9.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -14,7 +14,10 @@
       <div id="where">
         <div id="street" aria-live="polite"></div>
         <div id="place"></div>
+        <div id="bend" hidden></div>
       </div>
+      <div id="race" hidden></div>
+      <div id="countdown" role="status"></div>
       <div id="notice" role="status"></div>
       <canvas id="minimap" hidden></canvas>
       <div id="speed"><span id="speed-value">0</span> km/h</div>
@@ -56,6 +59,12 @@
             <button type="button" data-lobby="leave">Esci dalla lobby</button>
           </div>
           <p class="status" data-lobby="status" role="status"></p>
+        </fieldset>
+        <fieldset id="race-menu" hidden>
+          <legend>Gara su circuito</legend>
+          <div class="circuits" data-race="circuits"></div>
+          <p class="status" data-race="status" role="status"></p>
+          <button type="button" data-race="start" hidden>Inizia la gara</button>
         </fieldset>
         <button type="button" data-menu="restart">Torna al punto di partenza</button>
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>

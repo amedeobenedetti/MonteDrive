@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-Ba1v4WKp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DGS_TTt9.css">
+    <script type="module" crossorigin src="./assets/index-Br3b_A8f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJUzgtSu.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -16,7 +16,9 @@
         <div id="place"></div>
         <div id="bend" hidden></div>
       </div>
-      <div id="race" hidden></div>
+      <div id="race" class="scores" hidden></div>
+      <div id="chase" class="scores" hidden></div>
+      <div id="alarm" role="status" hidden></div>
       <div id="countdown" role="status"></div>
       <div id="notice" role="status"></div>
       <canvas id="minimap" hidden></canvas>
@@ -65,6 +67,13 @@
           <div class="circuits" data-race="circuits"></div>
           <p class="status" data-race="status" role="status"></p>
           <button type="button" data-race="start" hidden>Inizia la gara</button>
+        </fieldset>
+        <fieldset id="chase-menu" hidden>
+          <legend>Guardie e ladri</legend>
+          <p class="rules">I ladri partono 15 secondi prima. Le guardie li prendono restando vicine mentre vanno piano: 3 secondi e il ladro diventa guardia. Dopo 5 minuti vince chi è ancora libero.</p>
+          <div class="zones" data-chase="zones"></div>
+          <p class="status" data-chase="status" role="status"></p>
+          <button type="button" data-chase="start" hidden>Inizia la caccia</button>
         </fieldset>
         <button type="button" data-menu="restart">Torna al punto di partenza</button>
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>

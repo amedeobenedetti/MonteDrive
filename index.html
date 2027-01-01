@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-Br3b_A8f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DJUzgtSu.css">
+    <script type="module" crossorigin src="./assets/index-BLF_uWWE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BgyH6a67.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -54,10 +54,16 @@
               <input type="text" aria-label="Codice della lobby" placeholder="Codice" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
               <button type="submit">Entra</button>
             </form>
+            <button type="button" data-lobby="find">Vedi le lobby aperte a tutti</button>
+            <ul data-lobby="open" aria-label="Lobby aperte a tutti" hidden></ul>
           </div>
           <div data-lobby="inside" hidden>
             <p>Codice della lobby <strong data-lobby="code"></strong></p>
             <ul data-lobby="players"></ul>
+            <div data-lobby="visibility" hidden>
+              <label><input type="checkbox" data-lobby="public" aria-describedby="lobby-visibility" /> Visibile a tutti</label>
+              <small id="lobby-visibility" data-lobby="visible"></small>
+            </div>
             <button type="button" data-lobby="leave">Esci dalla lobby</button>
           </div>
           <p class="status" data-lobby="status" role="status"></p>

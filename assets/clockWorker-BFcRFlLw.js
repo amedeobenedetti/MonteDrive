@@ -1,0 +1,1 @@
+{let e=/* @__PURE__ */ new Map;self.addEventListener(`message`,({data:{id:t,ms:n}})=>{clearInterval(e.get(t)),e.delete(t),n>0&&e.set(t,setInterval(()=>self.postMessage(t),n))})}

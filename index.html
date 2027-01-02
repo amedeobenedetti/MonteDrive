@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-CQFDTZvy.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Db6OZsOp.css">
+    <script type="module" crossorigin src="./assets/index-CalHhfzS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bm6nXTPh.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -41,75 +41,120 @@
     <div id="credits"></div>
     <div id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
       <div class="panel">
-        <h1 id="menu-title">MonteDrive</h1>
-        <button type="button" data-menu="play">Gioca</button>
-        <fieldset>
-          <legend>Auto</legend>
+        <section data-page="home" aria-labelledby="menu-title">
+          <h1 id="menu-title">MonteDrive</h1>
+          <p class="state" data-menu="state" hidden></p>
+          <button type="button" data-menu="play">Gioca</button>
+          <button type="button" data-menu="restart">Torna al punto di partenza</button>
+          <nav aria-label="Menu">
+            <button type="button" data-open="cars"><span>Auto<small data-summary="cars"></small></span></button>
+            <button type="button" data-open="challenges"><span>Sfide<small data-summary="challenges">Da fare anche da soli</small></span></button>
+            <button type="button" data-open="friends"><span>Gioca con gli amici<small data-summary="friends"></small></span></button>
+            <button type="button" data-open="help"><span>Comandi e consigli<small data-summary="help">Come si guida, si derapa e si fanno punti</small></span></button>
+          </nav>
+          <label class="volume">Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
+        </section>
+        <section data-page="cars" aria-labelledby="page-cars" hidden>
+          <header>
+            <button type="button" class="back" data-open="home" aria-label="Indietro">‹</button>
+            <h2 id="page-cars">Auto</h2>
+          </header>
           <div class="cars" data-menu="cars"></div>
           <p class="character" data-menu="character" aria-live="polite"></p>
-        </fieldset>
-        <fieldset id="challenge-menu" hidden>
-          <legend>Sfide da fare anche da soli</legend>
-          <p class="rules">Scegline una, oppure raggiungi in auto uno dei fasci di luce. Ogni sfida ha bronzo, argento e oro.</p>
-          <div class="challenges" data-challenge="list"></div>
-          <p class="status" data-challenge="status" role="status"></p>
-        </fieldset>
-        <fieldset id="lobby" hidden>
-          <legend>Gioca con gli amici</legend>
-          <label>Il tuo nome <input type="text" data-lobby="name" autocomplete="off" spellcheck="false" /></label>
-          <div data-lobby="outside">
-            <button type="button" data-lobby="create">Crea una lobby</button>
-            <form data-lobby="join">
-              <input type="text" aria-label="Codice della lobby" placeholder="Codice" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-              <button type="submit">Entra</button>
-            </form>
-            <button type="button" data-lobby="find">Vedi le lobby aperte a tutti</button>
-            <ul data-lobby="open" aria-label="Lobby aperte a tutti" hidden></ul>
-          </div>
-          <div data-lobby="inside" hidden>
-            <p>Codice della lobby <strong data-lobby="code"></strong></p>
-            <ul data-lobby="players"></ul>
-            <div data-lobby="visibility" hidden>
-              <label><input type="checkbox" data-lobby="public" aria-describedby="lobby-visibility" /> Visibile a tutti</label>
-              <small id="lobby-visibility" data-lobby="visible"></small>
+        </section>
+        <section data-page="challenges" aria-labelledby="page-challenges" hidden>
+          <header>
+            <button type="button" class="back" data-open="home" aria-label="Indietro">‹</button>
+            <h2 id="page-challenges">Sfide</h2>
+          </header>
+          <fieldset id="challenge-menu" hidden>
+            <p class="rules">Scegline una, oppure raggiungi in auto uno dei fasci di luce. Ogni sfida ha bronzo, argento e oro.</p>
+            <div class="challenges" data-challenge="list"></div>
+            <p class="status" data-challenge="status" role="status"></p>
+          </fieldset>
+        </section>
+        <section data-page="friends" aria-labelledby="page-friends" hidden>
+          <header>
+            <button type="button" class="back" data-open="home" aria-label="Indietro">‹</button>
+            <h2 id="page-friends">Gioca con gli amici</h2>
+          </header>
+          <fieldset id="lobby" hidden>
+            <label>Il tuo nome <input type="text" data-lobby="name" autocomplete="off" spellcheck="false" /></label>
+            <div data-lobby="outside">
+              <button type="button" data-lobby="create">Crea una lobby</button>
+              <form data-lobby="join">
+                <input type="text" aria-label="Codice della lobby" placeholder="Codice" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                <button type="submit">Entra</button>
+              </form>
+              <button type="button" data-lobby="find">Vedi le lobby aperte a tutti</button>
+              <ul data-lobby="open" aria-label="Lobby aperte a tutti" hidden></ul>
             </div>
-            <button type="button" data-lobby="leave">Esci dalla lobby</button>
-          </div>
-          <p class="status" data-lobby="status" role="status"></p>
-        </fieldset>
-        <fieldset id="race-menu" hidden>
-          <legend>Gara su circuito</legend>
-          <div class="circuits" data-race="circuits"></div>
-          <p class="status" data-race="status" role="status"></p>
-          <button type="button" data-race="start" hidden>Inizia la gara</button>
-        </fieldset>
-        <fieldset id="chase-menu" hidden>
-          <legend>Guardie e ladri</legend>
-          <p class="rules">I ladri partono 10 secondi prima. Le guardie, un po’ più veloci, li prendono restando vicine mentre vanno piano: 2 secondi e il ladro diventa guardia. Dopo 5 minuti vince chi è ancora libero.</p>
-          <div class="zones" data-chase="zones"></div>
-          <p class="status" data-chase="status" role="status"></p>
-          <button type="button" data-chase="start" hidden>Inizia la caccia</button>
-        </fieldset>
-        <button type="button" data-menu="restart">Torna al punto di partenza</button>
-        <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
-        <p>Per derapare: in curva, un colpo di freno a mano tenendo il gas. Sterzare di più allarga l’angolo; controsterza o lascia il gas per uscirne.</p>
-        <p>Derapate, salti, recinzioni rotte e auto sfiorate danno punti. Falli uno dopo l’altro: il moltiplicatore sale fino a 10, ma una botta azzera la serie.</p>
-        <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu. Tocca la mappa per ingrandirla, toccala di nuovo per rimpicciolirla.</p>
-        <table>
-          <caption>Comandi</caption>
-          <thead><tr><th></th><th>Tastiera</th><th>Gamepad</th></tr></thead>
-          <tbody>
-            <tr><th>Accelera</th><td>W o ↑</td><td>RT</td></tr>
-            <tr><th>Frena, retromarcia</th><td>S o ↓</td><td>LT</td></tr>
-            <tr><th>Sterza</th><td>A e D, o ← →</td><td>Levetta sinistra</td></tr>
-            <tr><th>Freno a mano</th><td>Spazio</td><td>A</td></tr>
-            <tr><th>Rimetti in strada</th><td>R</td><td>Y</td></tr>
-            <tr><th>Inizia o ripeti la sfida</th><td>Invio</td><td>X</td></tr>
-            <tr><th>Ingrandisci la mappa</th><td>M</td><td>–</td></tr>
-            <tr><th>Menu</th><td>Esc o P</td><td>Start</td></tr>
-          </tbody>
-        </table>
+            <div data-lobby="inside" hidden>
+              <p>Codice della lobby <strong data-lobby="code"></strong></p>
+              <ul data-lobby="players"></ul>
+              <div data-lobby="visibility" hidden>
+                <label><input type="checkbox" data-lobby="public" aria-describedby="lobby-visibility" /> Visibile a tutti</label>
+                <small id="lobby-visibility" data-lobby="visible"></small>
+              </div>
+              <button type="button" data-lobby="leave">Esci dalla lobby</button>
+            </div>
+            <p class="status" data-lobby="status" role="status"></p>
+          </fieldset>
+          <nav id="friend-games" aria-labelledby="games-title">
+            <h3 id="games-title">A cosa giocate</h3>
+            <button type="button" data-open="race"><span>Gara su circuito<small data-summary="race"></small></span></button>
+            <button type="button" data-open="chase"><span>Guardie e ladri<small data-summary="chase"></small></span></button>
+          </nav>
+        </section>
+        <section data-page="race" aria-labelledby="page-race" hidden>
+          <header>
+            <button type="button" class="back" data-open="friends" aria-label="Indietro">‹</button>
+            <h2 id="page-race">Gara su circuito</h2>
+          </header>
+          <fieldset id="race-menu" hidden>
+            <div class="circuits" data-race="circuits"></div>
+            <p class="status" data-race="status" role="status"></p>
+            <button type="button" data-race="start" hidden>Inizia la gara</button>
+          </fieldset>
+        </section>
+        <section data-page="chase" aria-labelledby="page-chase" hidden>
+          <header>
+            <button type="button" class="back" data-open="friends" aria-label="Indietro">‹</button>
+            <h2 id="page-chase">Guardie e ladri</h2>
+          </header>
+          <fieldset id="chase-menu" hidden>
+            <p class="rules">I ladri partono 10 secondi prima. Le guardie, un po’ più veloci, li prendono restando vicine mentre vanno piano: 2 secondi e il ladro diventa guardia. Dopo 5 minuti vince chi è ancora libero.</p>
+            <div class="zones" data-chase="zones"></div>
+            <p class="status" data-chase="status" role="status"></p>
+            <button type="button" data-chase="start" hidden>Inizia la caccia</button>
+          </fieldset>
+        </section>
+        <section data-page="help" aria-labelledby="page-help" hidden>
+          <header>
+            <button type="button" class="back" data-open="home" aria-label="Indietro">‹</button>
+            <h2 id="page-help">Comandi e consigli</h2>
+          </header>
+          <table>
+            <caption class="sr">Comandi</caption>
+            <thead><tr><th></th><th>Tastiera</th><th>Gamepad</th></tr></thead>
+            <tbody>
+              <tr><th>Accelera</th><td>W o ↑</td><td>RT</td></tr>
+              <tr><th>Frena, retromarcia</th><td>S o ↓</td><td>LT</td></tr>
+              <tr><th>Sterza</th><td>A e D, o ← →</td><td>Levetta sinistra</td></tr>
+              <tr><th>Freno a mano</th><td>Spazio</td><td>A</td></tr>
+              <tr><th>Rimetti in strada</th><td>R</td><td>Y</td></tr>
+              <tr><th>Inizia o ripeti la sfida</th><td>Invio</td><td>X</td></tr>
+              <tr><th>Ingrandisci la mappa</th><td>M</td><td>–</td></tr>
+              <tr><th>Menu</th><td>Esc o P</td><td>Start</td></tr>
+            </tbody>
+          </table>
         <p>Questo sito conta le visite con <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, senza cookie.</p>
+          <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu. Tocca la mappa per ingrandirla, toccala di nuovo per rimpicciolirla.</p>
+          <h3>Derapare</h3>
+          <p>In curva, un colpo di freno a mano tenendo il gas. Sterzare di più allarga l’angolo; controsterza o lascia il gas per uscirne.</p>
+          <h3>Fare punti</h3>
+          <p>Derapate, salti, recinzioni rotte e auto sfiorate danno punti. Falli uno dopo l’altro: il moltiplicatore sale fino a 10, ma una botta azzera la serie.</p>
+        </section>
       </div>
     </div>
     <div id="message">Caricamento…</div>

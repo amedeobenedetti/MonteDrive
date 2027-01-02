@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-DqGtx1LM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BgyH6a67.css">
+    <script type="module" crossorigin src="./assets/index-DGPtgxo2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-e_z3UYqE.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -18,7 +18,10 @@
       </div>
       <div id="race" class="scores" hidden></div>
       <div id="chase" class="scores" hidden></div>
-      <div id="alarm" role="status" hidden></div>
+      <div id="alarm" class="alarm" role="status" hidden></div>
+      <div id="challenge" class="scores" hidden></div>
+      <div id="caught" class="alarm" role="status" hidden></div>
+      <div id="style" hidden></div>
       <div id="countdown" role="status"></div>
       <div id="notice" role="status"></div>
       <canvas id="minimap" hidden></canvas>
@@ -44,6 +47,12 @@
           <legend>Auto</legend>
           <div class="cars" data-menu="cars"></div>
           <p class="character" data-menu="character" aria-live="polite"></p>
+        </fieldset>
+        <fieldset id="challenge-menu" hidden>
+          <legend>Sfide da fare anche da soli</legend>
+          <p class="rules">Scegline una, oppure raggiungi in auto uno dei fasci di luce. Ogni sfida ha bronzo, argento e oro.</p>
+          <div class="challenges" data-challenge="list"></div>
+          <p class="status" data-challenge="status" role="status"></p>
         </fieldset>
         <fieldset id="lobby" hidden>
           <legend>Gioca con gli amici</legend>
@@ -84,6 +93,7 @@
         <button type="button" data-menu="restart">Torna al punto di partenza</button>
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
         <p>Per derapare: in curva, un colpo di freno a mano tenendo il gas. Sterzare di più allarga l’angolo; controsterza o lascia il gas per uscirne.</p>
+        <p>Derapate, salti, recinzioni rotte e auto sfiorate danno punti. Falli uno dopo l’altro: il moltiplicatore sale fino a 10, ma una botta azzera la serie.</p>
         <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu.</p>
         <table>
           <caption>Comandi</caption>
@@ -94,6 +104,7 @@
             <tr><th>Sterza</th><td>A e D, o ← →</td><td>Levetta sinistra</td></tr>
             <tr><th>Freno a mano</th><td>Spazio</td><td>A</td></tr>
             <tr><th>Rimetti in strada</th><td>R</td><td>Y</td></tr>
+            <tr><th>Inizia o ripeti la sfida</th><td>Invio</td><td>X</td></tr>
             <tr><th>Menu</th><td>Esc o P</td><td>Start</td></tr>
           </tbody>
         </table>

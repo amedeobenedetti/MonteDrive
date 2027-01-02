@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>MonteDrive</title>
-    <script type="module" crossorigin src="./assets/index-bkCNANW5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-e_z3UYqE.css">
+    <script type="module" crossorigin src="./assets/index-CQFDTZvy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Db6OZsOp.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -24,7 +24,7 @@
       <div id="style" hidden></div>
       <div id="countdown" role="status"></div>
       <div id="notice" role="status"></div>
-      <canvas id="minimap" hidden></canvas>
+      <canvas id="minimap" role="button" aria-label="Mappa" aria-expanded="false" hidden></canvas>
       <div id="speed"><span id="speed-value">0</span> km/h</div>
     </div>
     <div id="touch" hidden>
@@ -94,7 +94,7 @@
         <label>Volume <input type="range" min="0" max="100" step="5" data-menu="volume" /></label>
         <p>Per derapare: in curva, un colpo di freno a mano tenendo il gas. Sterzare di più allarga l’angolo; controsterza o lascia il gas per uscirne.</p>
         <p>Derapate, salti, recinzioni rotte e auto sfiorate danno punti. Falli uno dopo l’altro: il moltiplicatore sale fino a 10, ma una botta azzera la serie.</p>
-        <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu.</p>
+        <p class="touch-help">Trascina il dito sulla barra a sinistra per sterzare. A destra: gas, freno (da fermo fa retromarcia) e P per il freno a mano. In alto: ↺ rimette in strada, ☰ apre il menu. Tocca la mappa per ingrandirla, toccala di nuovo per rimpicciolirla.</p>
         <table>
           <caption>Comandi</caption>
           <thead><tr><th></th><th>Tastiera</th><th>Gamepad</th></tr></thead>
@@ -105,6 +105,7 @@
             <tr><th>Freno a mano</th><td>Spazio</td><td>A</td></tr>
             <tr><th>Rimetti in strada</th><td>R</td><td>Y</td></tr>
             <tr><th>Inizia o ripeti la sfida</th><td>Invio</td><td>X</td></tr>
+            <tr><th>Ingrandisci la mappa</th><td>M</td><td>–</td></tr>
             <tr><th>Menu</th><td>Esc o P</td><td>Start</td></tr>
           </tbody>
         </table>
